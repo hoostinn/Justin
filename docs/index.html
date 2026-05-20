@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justin Park // Communications Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+
+/* ── Custom properties ────────────────────────────────────────── */
+:root {
+  --bg:          #050508;
+  --card-bg:     rgba(6, 9, 20, 0.93);
+  --sidebar-bg:  rgba(4, 6, 12, 0.97);
+  --accent:      #ff4655;
+  --accent-dim:  rgba(255, 70, 85, 0.09);
+  --accent-ring: rgba(255, 70, 85, 0.26);
+  --accent-glow: rgba(255, 70, 85, 0.38);
+  --gold:        #c89b3c;
+  --text:        rgba(255, 255, 255, 0.90);
+  --text-dim:    rgba(255, 255, 255, 0.48);
+  --text-muted:  rgba(255, 255, 255, 0.22);
+  --border:      rgba(255, 255, 255, 0.065);
+  --border-hi:   rgba(255, 255, 255, 0.12);
+  --ease:        cubic-bezier(0.32, 0.72, 0, 1);
+  --sidebar-w:   212px;
+  --topbar-h:    40px;
+  --r-outer:     1.375rem;
+  --r-inner:     calc(1.375rem - 2px);
+}
+
+[data-theme="league"] {
+  --bg:          #060e1c;
+  --card-bg:     rgba(6, 14, 28, 0.94);
+  --sidebar-bg:  rgba(4, 10, 18, 0.97);
+  --accent:      #c89b3c;
+  --accent-dim:  rgba(200, 155, 60, 0.09);
+  --accent-ring: rgba(200, 155, 60, 0.26);
+  --accent-glow: rgba(200, 155, 60, 0.38);
+  --text:        rgba(240, 230, 210, 0.92);
+  --text-dim:    rgba(170, 190, 215, 0.55);
+  --text-muted:  rgba(100, 130, 170, 0.55);
+  --border:      rgba(200, 155, 60, 0.1);
+  --border-hi:   rgba(200, 155, 60, 0.2);
+}
+[data-theme="tft"] {
+  --bg:          #080812;
+  --card-bg:     rgba(12, 12, 28, 0.94);
+  --sidebar-bg:  rgba(6, 6, 14, 0.97);
+  --accent:      #b98ee4;
+  --accent-dim:  rgba(185, 142, 228, 0.09);
+  --accent-ring: rgba(185, 142, 228, 0.26);
+  --accent-glow: rgba(185, 142, 228, 0.38);
+  --text:        rgba(240, 238, 255, 0.92);
+  --text-dim:    rgba(160, 160, 200, 0.58);
+  --text-muted:  rgba(90, 90, 150, 0.6);
+  --border:      rgba(185, 142, 228, 0.1);
+  --border-hi:   rgba(185, 142, 228, 0.2);
+}
+
+/* ── Reset ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ── Noise grain (fixed, inert) ───────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hi); }
+
+/* ── Base body ────────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  transition: background 0.45s var(--ease), color 0.3s;
+}
+
+/* ── Ambient mesh (fixed) ─────────────────────────────────────── */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 82% 8%,  var(--accent-dim), transparent 68%),
+    radial-gradient(ellipse 45% 35% at -4% 92%, rgba(200,155,60,0.06), transparent 58%),
+    radial-gradient(ellipse 32% 28% at 52% 48%, rgba(255,255,255,0.012), transparent 70%);
+  transition: background 0.45s var(--ease);
+}
+
+/* ── App shell ────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Top bar ──────────────────────────────────────────────────── */
+.topbar {
+  height: var(--topbar-h);
+  background: rgba(4, 6, 12, 0.7);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+}
+.topbar-nav { display: flex; gap: 22px; }
+.topbar-nav a {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.35s var(--ease);
+}
+.topbar-nav a:hover { color: var(--text-dim); }
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+.version {
+  font-family: 'Chakra Petch', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+.topbar-dots { display: flex; gap: 5px; }
+.topbar-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--border-hi);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.topbar-dot:last-child { background: rgba(255,70,85,0.4); }
+.topbar-dot:hover { background: var(--border-hi); filter: brightness(1.8); }
+
+/* ── Body area ────────────────────────────────────────────────── */
+.body { display: flex; flex: 1; overflow: hidden; }
+
+/* ── Sidebar ──────────────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: background 0.45s var(--ease), border-color 0.45s;
+  overflow-y: auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* Logo */
+.sidebar-logo {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 28px; height: 28px;
+  padding: 2px;
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+.logo-mark-inner {
+  width: 100%; height: 100%;
+  border-radius: calc(0.55rem - 2px);
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px var(--accent-glow);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  transition: background 0.45s;
+}
+.logo-copy {}
+.logo-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1;
+  transition: color 0.45s;
+}
+.logo-sub {
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 3px;
+  transition: color 0.45s;
+}
+
+/* Hire Me — pill with nested icon */
+.hire-wrap { padding: 12px 14px 4px; }
+.hire-btn {
+  width: 100%;
+  height: 36px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.45s var(--ease), transform 0.35s var(--ease);
+}
+.hire-btn:hover {
+  box-shadow: 0 0 24px var(--accent-glow);
+  transform: scale(1.015);
+}
+.hire-btn:active { transform: scale(0.985); }
+.hire-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: transform 0.45s var(--ease);
+  flex-shrink: 0;
+}
+.hire-btn:hover .hire-icon { transform: translate(2px, -2px) scale(1.1); }
+
+/* Nav sections */
+.nav-section { padding: 12px 0 4px; }
+.nav-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 16px 5px;
+  transition: color 0.45s;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px 7px 14px;
+  border-left: 2px solid transparent;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.35s var(--ease), background 0.35s var(--ease), border-color 0.35s var(--ease);
+  position: relative;
+}
+.nav-item:hover {
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.025);
+}
+.nav-item.active {
+  color: var(--text);
+  border-left-color: var(--accent);
+  background: rgba(255,255,255,0.035);
+}
+.nav-item svg { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.5; }
+.nav-item.active svg { opacity: 1; }
+.nav-item .nav-chevron {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.nav-item.active .nav-chevron { opacity: 1; color: var(--accent); }
+
+/* Sidebar footer */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  transition: border-color 0.45s;
+}
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background 0.35s var(--ease);
+}
+.user-row:hover { background: rgba(255,255,255,0.035); }
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.avatar {
+  width: 28px; height: 28px;
+  padding: 2px;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+}
+.avatar-inner {
+  width: 100%; height: 100%;
+  border-radius: calc(0.5rem - 2px);
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.online-dot {
+  position: absolute;
+  bottom: -2px; right: -2px;
+  width: 8px; height: 8px;
+  background: #34d399;
+  border-radius: 50%;
+  border: 1.5px solid var(--bg);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.8); }
+}
+.user-info { flex: 1; min-width: 0; }
+.username {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+  transition: color 0.45s;
+}
+.username .tag { color: var(--text-muted); }
+.online-label {
+  font-size: 8px;
+  color: #34d399;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.settings-icon {
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: color 0.35s;
+}
+.user-row:hover .settings-icon { color: var(--text-dim); }
+
+/* ── Content area ─────────────────────────────────────────────── */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 56px;
+  position: relative;
+  /* Dot grid */
+  background-image: radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  transition: background 0.45s;
+}
+
+/* ── Page system + blur-fade entry animation ──────────────────── */
+.page { display: none; }
+.page.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0);   }
+}
+.page.active .anim {
+  animation: fadeUp 0.7s var(--ease) both;
+}
+.page.active .anim:nth-child(1) { animation-delay: 0.00s; }
+.page.active .anim:nth-child(2) { animation-delay: 0.07s; }
+.page.active .anim:nth-child(3) { animation-delay: 0.14s; }
+.page.active .anim:nth-child(4) { animation-delay: 0.21s; }
+.page.active .anim:nth-child(5) { animation-delay: 0.28s; }
+.page.active .anim:nth-child(6) { animation-delay: 0.35s; }
+
+/* ── Double-bezel card ────────────────────────────────────────── */
+.card {
+  padding: 2px;
+  border-radius: var(--r-outer);
+  background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.055) 100%);
+  border: 1px solid var(--border);
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+.card.hoverable:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hi);
+}
+.card-inner {
+  height: 100%;
+  border-radius: var(--r-inner);
+  background: var(--card-bg);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.22);
+  transition: background 0.45s;
+}
+.card-inner.padded { padding: 1.75rem 2rem; }
+.card-inner.padded-sm { padding: 1.4rem 1.6rem; }
+
+/* ── HUD corners (for hero card) ─────────────────────────────── */
+.hud-corners { position: relative; }
+.hud-corners::before,
+.hud-corners::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  border-style: solid;
+  border-color: rgba(255,70,85,0.48);
+  pointer-events: none;
+  z-index: 10;
+  transition: border-color 0.45s var(--ease);
+}
+.hud-corners::before { top: 6px; left: 6px; border-width: 2px 0 0 2px; border-radius: 3px 0 0 0; }
+.hud-corners::after  { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; border-radius: 0 0 3px 0; }
+.hud-corners:hover::before,
+.hud-corners:hover::after { border-color: rgba(255,70,85,0.72); }
+
+/* ── Eyebrow pill + section title ─────────────────────────────── */
+.eyebrow { margin-bottom: 2rem; }
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-ring);
+  margin-bottom: 12px;
+  transition: color 0.45s, background 0.45s, border-color 0.45s;
+}
+.eyebrow-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  transition: background 0.45s;
+}
+.pg-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1;
+  transition: color 0.45s;
+}
+
+/* ── Pill buttons (button-in-button pattern) ──────────────────── */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.45s var(--ease);
+}
+.btn-pill .btn-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: transform 0.45s var(--ease);
+}
+.btn-pill:hover .btn-icon { transform: translate(2px, -2px) scale(1.1); }
+.btn-pill:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary .btn-icon { background: rgba(0,0,0,0.18); }
+.btn-primary:hover { box-shadow: 0 0 24px var(--accent-glow); }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.btn-ghost .btn-icon { background: rgba(255,255,255,0.07); }
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: var(--border-hi);
+  color: var(--text);
+}
+
+/* ── Blinking cursor ──────────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor { display: inline-block; animation: blink 1.1s step-end infinite; color: var(--accent); }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: OVERVIEW — ASYMMETRIC BENTO
+   ══════════════════════════════════════════════════════════════ */
+
+/* 12-col bento row */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bento-hero  { grid-column: span 8; }
+.bento-right { grid-column: span 4; display: flex; flex-direction: column; gap: 1rem; }
+.bento-bio   { grid-column: span 7; }
+.bento-stack { grid-column: span 5; }
+.bento-stats { grid-column: span 12; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+/* Hero card internals */
+.hero-card-inner {
+  min-height: 44vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(52,211,153,0.07);
+  border: 1px solid rgba(52,211,153,0.18);
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+.hero-eyebrow-text {
+  font-family: 'Chakra Petch', monospace;
+  font-size: 8.5px;
+  color: #34d399;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.hero-name-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.75rem 0; }
+.hero-name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(3.5rem, 8.5vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--text);
+  text-shadow: 0 0 80px rgba(255,255,255,0.04);
+  margin-bottom: 1.1rem;
+  transition: color 0.45s;
+}
+.hero-name .accent {
+  color: var(--accent);
+  text-shadow: 0 0 48px var(--accent-glow);
+  transition: color 0.45s, text-shadow 0.45s;
+}
+.hero-sub {
+  font-family: 'Chakra Petch', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.45s;
+}
+.hero-footer {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.hero-tech {
+  font-family: 'Chakra Petch', monospace;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.45s;
+}
+.hero-lp {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.45s;
+}
+.hero-lp-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.4; }
+
+/* Right column cards */
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+.status-label { font-size: 10.5px; color: var(--text-dim); transition: color 0.45s; }
+.status-badge {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+.perf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+.perf-val {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1;
+  transition: color 0.45s;
+}
+.perf-sub {
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 3px;
+  transition: color 0.45s;
+}
+
+/* Bio card */
+.bio-text {
+  font-size: 13.5px;
+  line-height: 1.88;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+  transition: color 0.45s;
+}
+.bio-footer {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.45s, border-color 0.45s;
+}
+
+/* Arsenal / tech pills */
+.tech-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
+.tech-pill {
+  font-family: 'Chakra Petch', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 0.55rem;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: default;
+  transition: all 0.35s var(--ease);
+}
+.tech-pill:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: var(--border-hi);
+  color: var(--text-dim);
+  transform: translateY(-1px);
+}
+.roles-split {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 20px;
+  transition: border-color 0.45s;
+}
+.role-divider {
+  width: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background 0.45s;
+}
+.role-eyebrow {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  transition: color 0.45s;
+}
+.role-val { font-size: 11.5px; color: var(--text-dim); transition: color 0.45s; }
+
+/* Stat cards */
+.stat-card-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 7.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.stat-icon { font-size: 11px; color: var(--accent); opacity: 0.5; }
+.stat-val {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 5px;
+  transition: color 0.45s;
+}
+.stat-sub { font-size: 7.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); transition: color 0.45s; }
+
+/* CTA row */
+.cta-row { display: flex; gap: 12px; margin-top: 1rem; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: ABOUT
+   ══════════════════════════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.about-photo-card { grid-row: span 2; }
+.about-photo-inner {
+  min-height: 420px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.photo-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #1a1a2e, #0f3460);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: opacity 0.7s var(--ease);
+}
+.about-photo-card:hover .photo-bg { opacity: 1; }
+.photo-bg img { width: 100%; height: 100%; object-fit: cover; }
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4,6,12,0.92) 0%, rgba(4,6,12,0.3) 50%, transparent 100%);
+}
+.photo-caption {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px;
+}
+.photo-caption-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--border);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.photo-city {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.photo-region {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: color 0.45s;
+}
+
+.about-story { font-size: 13px; line-height: 1.82; color: var(--text-dim); transition: color 0.45s; }
+.about-story p + p { margin-top: 12px; }
+.attr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.attr-sub {
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  transition: color 0.45s;
+}
+.attr-val { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.3; transition: color 0.45s; }
+.attr-line { margin-top: 10px; height: 1.5px; width: 20px; border-radius: 9999px; transition: background 0.45s; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: PROJECTS
+   ══════════════════════════════════════════════════════════════ */
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.proj-card {
+  padding: 2px;
+  border-radius: var(--r-outer);
+  background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.05) 100%);
+  border: 1px solid var(--border);
+  cursor: default;
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+.proj-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-ring);
+}
+.proj-card-inner {
+  border-radius: var(--r-inner);
+  overflow: hidden;
+  background: var(--card-bg);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.065);
+  transition: background 0.45s;
+}
+.proj-thumb {
+  height: 168px;
+  background: rgba(255,255,255,0.025);
+  position: relative;
+  overflow: hidden;
+}
+.proj-thumb-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0e1220 0%, #1a2035 100%);
+  opacity: 0.12;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.proj-card:hover .proj-thumb-bg { opacity: 0.22; transform: scale(1.05); }
+.proj-thumb-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,6,12,0.92) 0%, rgba(4,6,12,0.2) 60%, transparent 100%); z-index: 1; }
+.proj-status {
+  position: absolute;
+  top: 14px; right: 14px;
+  z-index: 2;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+.proj-status.live   { color: #34d399; background: rgba(52,211,153,0.1);  border: 1px solid rgba(52,211,153,0.28);  }
+.proj-status.beta   { color: #fbbf24; background: rgba(251,191,36,0.1);  border: 1px solid rgba(251,191,36,0.28);  }
+.proj-overlay {
+  position: absolute;
+  bottom: 14px; left: 18px;
+  z-index: 2;
+}
+.proj-type {
+  display: inline-block;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-ring);
+  margin-bottom: 8px;
+  transition: color 0.45s, background 0.45s, border-color 0.45s;
+}
+.proj-name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1;
+  transition: color 0.45s;
+}
+.proj-body { padding: 16px 18px 18px; }
+.proj-desc { font-size: 12.5px; line-height: 1.72; color: var(--text-dim); margin-bottom: 14px; transition: color 0.45s; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+.proj-tag {
+  font-family: 'Chakra Petch', monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 0.4rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all 0.45s;
+}
+.proj-btns { display: flex; gap: 8px; }
+.proj-btns .btn-pill { flex: 1; justify-content: center; padding: 8px 14px; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: RESUME
+   ══════════════════════════════════════════════════════════════ */
+.resume-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.75rem;
+}
+.resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.card-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: color 0.45s, border-color 0.45s;
+}
+.card-title-bar .accent-bar {
+  width: 3px; height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+  transition: background 0.45s;
+}
+.cover-body { font-size: 12.5px; line-height: 1.82; color: var(--text-dim); transition: color 0.45s; }
+.cover-body p + p { margin-top: 10px; }
+.cover-body .signoff { color: var(--text); margin-top: 16px; transition: color 0.45s; }
+.res-sec { margin-bottom: 18px; }
+.res-sec-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  transition: color 0.45s;
+}
+.skill-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.skill-chip {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-ring);
+  color: var(--accent);
+  transition: all 0.45s;
+}
+.exp-item { margin-bottom: 12px; padding-left: 12px; border-left: 2px solid var(--border); transition: border-color 0.45s, padding-left 0.35s var(--ease); }
+.exp-item:hover { border-left-color: var(--accent); padding-left: 16px; }
+.exp-title { font-size: 13px; font-weight: 600; color: var(--text); transition: color 0.45s; }
+.exp-sub   { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; transition: color 0.45s; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: CONTACT
+   ══════════════════════════════════════════════════════════════ */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.contact-intro-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.contact-intro-text { font-size: 13.5px; line-height: 1.75; color: var(--text-dim); margin-bottom: 1.5rem; transition: color 0.45s; }
+.contact-links { display: flex; flex-direction: column; gap: 10px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.35s var(--ease);
+}
+.contact-link:hover { color: var(--text); }
+.contact-icon {
+  width: 36px; height: 36px;
+  padding: 2px;
+  border-radius: 0.65rem;
+  background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: border-color 0.35s;
+}
+.contact-link:hover .contact-icon { border-color: var(--border-hi); }
+.contact-link-text { font-family: 'Chakra Petch', sans-serif; font-size: 12px; letter-spacing: 0.05em; }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.fg { display: flex; flex-direction: column; gap: 6px; }
+.fg label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.45s;
+}
+.fg input, .fg textarea, .fg select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  color: var(--text);
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  outline: none;
+  resize: none;
+  transition: border-color 0.35s var(--ease), background 0.45s;
+  -webkit-appearance: none;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.06);
+}
+.fg input::placeholder, .fg textarea::placeholder { color: var(--text-muted); }
+.fg select option { background: #111; color: #fff; }
+.contact-form .btn-pill { align-self: flex-start; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: VALORANT ARSENAL
+   ══════════════════════════════════════════════════════════════ */
+.filter-row { display: flex; gap: 7px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.filter-btn {
+  padding: 5px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+}
+.filter-btn:hover { border-color: var(--border-hi); color: var(--text-dim); }
+.filter-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: LEAGUE (MATCH HISTORY)
+   ══════════════════════════════════════════════════════════════ */
+.match-list { display: flex; flex-direction: column; gap: 4px; }
+.match-row {
+  padding: 2px;
+  border-radius: var(--r-outer);
+  background: linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 100%);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.match-row:hover { border-color: var(--border-hi); transform: translateX(3px); }
+.match-row-inner {
+  border-radius: var(--r-inner);
+  background: var(--card-bg);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  display: grid;
+  grid-template-columns: 90px 48px 1fr 80px 80px 24px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  transition: background 0.45s;
+}
+.match-result { }
+.match-result-word {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.win  { color: #34d399; }
+.loss { color: var(--accent); transition: color 0.45s; }
+.match-date {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  transition: color 0.45s;
+}
+.match-icon {
+  width: 44px; height: 44px;
+  padding: 2px;
+  border-radius: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: border-color 0.45s;
+}
+.match-role { }
+.match-role-name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: color 0.45s;
+}
+.match-company { font-size: 12px; color: var(--accent); margin-top: 2px; transition: color 0.45s; }
+.match-stat { text-align: right; }
+.match-stat-lbl {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.45s;
+}
+.match-stat-val {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  transition: color 0.45s;
+}
+.match-stat-val.gold { color: #c89b3c; }
+.match-chevron {
+  font-size: 18px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1;
+  transition: color 0.45s, transform 0.35s var(--ease);
+}
+.match-row.expanded .match-chevron { transform: rotate(90deg); }
+
+.match-detail {
+  display: none;
+  padding: 2px;
+  padding-top: 0;
+  border-radius: 0 0 var(--r-outer) var(--r-outer);
+  margin-top: -4px;
+  border: 1px solid var(--border);
+  border-top: none;
+}
+.match-detail.open { display: block; }
+.match-detail-inner {
+  border-radius: 0 0 var(--r-inner) var(--r-inner);
+  background: rgba(255,255,255,0.02);
+  padding: 16px 22px;
+}
+.match-detail-inner p { font-size: 12.5px; color: var(--text-dim); line-height: 1.65; margin-bottom: 8px; transition: color 0.45s; }
+.match-detail-inner ul { padding-left: 16px; font-size: 12.5px; color: var(--text-dim); line-height: 1.9; transition: color 0.45s; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: TFT (SYNERGIES)
+   ══════════════════════════════════════════════════════════════ */
+.tft-toprow { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+.level-badge {
+  padding: 7px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.03);
+  transition: all 0.45s;
+}
+.synergies-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.syn-card {
+  padding: 2px;
+  border-radius: var(--r-outer);
+  background: linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.015) 100%);
+  border: 1px solid var(--border);
+  transition: transform 0.45s var(--ease), border-color 0.45s;
+}
+.syn-card:hover { transform: translateY(-3px); border-color: var(--border-hi); }
+.syn-card-inner {
+  border-radius: var(--r-inner);
+  background: var(--card-bg);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.45s;
+}
+.syn-card-inner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: var(--r-inner) var(--r-inner) 0 0;
+}
+.syn-card.fe .syn-card-inner::before { background: #9680ff; }
+.syn-card.be .syn-card-inner::before { background: #c89b3c; }
+.syn-card.do .syn-card-inner::before { background: #64c896; }
+.syn-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.syn-icon {
+  width: 36px; height: 36px;
+  padding: 2px;
+  border-radius: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.syn-icon.fe { color: #9680ff; background: rgba(150,128,255,0.1); border: 1px solid rgba(150,128,255,0.25); }
+.syn-icon.be { color: #c89b3c; background: rgba(200,155,60,0.1); border: 1px solid rgba(200,155,60,0.25); }
+.syn-icon.do { color: #64c896; background: rgba(100,200,150,0.1); border: 1px solid rgba(100,200,150,0.25); }
+.syn-name { font-family: 'Chakra Petch', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); transition: color 0.45s; }
+.syn-tier { font-family: 'Chakra Petch', sans-serif; font-size: 8.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 1px; }
+.syn-tier.fe { color: #9680ff; }
+.syn-tier.be { color: #c89b3c; }
+.syn-tier.do { color: #64c896; }
+.syn-desc { font-size: 12.5px; color: var(--text-dim); margin-bottom: 14px; transition: color 0.45s; }
+.champs-label { font-family: 'Chakra Petch', sans-serif; font-size: 8px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; transition: color 0.45s; }
+.champs-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.champ {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  transition: color 0.45s;
+}
+.champ-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.champ-dot.fe { background: #9680ff; }
+.champ-dot.be { background: #c89b3c; }
+.champ-dot.do { background: #64c896; }
+
+/* ── Toast ────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 28px; right: 24px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: var(--card-bg);
+  border: 1px solid var(--accent-ring);
+  color: var(--text);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 20px var(--accent-glow);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.35s var(--ease);
+  pointer-events: none;
+  z-index: 9999;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── Mini section label ──────────────────────────────────────── */
+.mini-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  transition: color 0.45s;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: WRITING SAMPLES
+   ══════════════════════════════════════════════════════════════ */
+.writing-meta-row { display: flex; gap: 1rem; margin-bottom: 12px; flex-wrap: wrap; }
+.writing-meta-item {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.45s;
+}
+.writing-meta-item strong { color: var(--text-dim); font-weight: 500; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: CAMPAIGN WORK
+   ══════════════════════════════════════════════════════════════ */
+.campaign-list { display: flex; flex-direction: column; gap: 1rem; }
+.campaign-meta { display: flex; flex-direction: column; gap: 7px; margin-bottom: 1rem; }
+.campaign-meta-row { display: flex; gap: 8px; align-items: baseline; }
+.campaign-meta-lbl {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.45s;
+}
+.campaign-meta-val { font-size: 12.5px; color: var(--text-dim); transition: color 0.45s; }
+.campaign-results { display: flex; gap: 2.5rem; margin: 1.25rem 0; padding: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: border-color 0.45s; }
+.campaign-result-val {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  transition: color 0.45s;
+}
+.campaign-result-sub { font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 5px; transition: color 0.45s; }
+.campaign-strategy { font-size: 12.5px; line-height: 1.78; color: var(--text-dim); transition: color 0.45s; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: RIOT IP ANALYSIS
+   ══════════════════════════════════════════════════════════════ */
+.brand-panel { display: none; }
+.brand-panel.active { display: block; }
+.brand-panel-text { font-size: 13px; line-height: 1.82; color: var(--text-dim); transition: color 0.45s; }
+.riot-sections { display: flex; flex-direction: column; gap: 1rem; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE: PATCH NOTES
+   ══════════════════════════════════════════════════════════════ */
+.patch-cards { display: flex; flex-direction: column; gap: 1rem; }
+.patch-list { display: flex; flex-direction: column; gap: 10px; }
+.patch-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.72; color: var(--text-dim); transition: color 0.45s; }
+.patch-prefix { flex-shrink: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.4; width: 16px; text-align: center; }
+.patch-note { font-size: 13px; line-height: 1.78; color: var(--text-dim); transition: color 0.45s; }
+
+/* ── Communications Section Styles ────────────────────────── */
+
+.comms-banner {
+  width: 100%;
+  border-radius: var(--r-outer);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+}
+.comms-banner img { width: 60%; max-width: 600px; height: auto; display: block; margin: 0 auto; }
+
+.comms-body { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.comms-card {
+  padding: 2px;
+  border-radius: var(--r-outer);
+  background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.055) 100%);
+  border: 1px solid var(--border);
+}
+.comms-card-inner {
+  border-radius: var(--r-inner);
+  background: var(--card-bg);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.22);
+  padding: 1.75rem 2rem;
+  transition: background 0.45s;
+}
+
+.comms-section-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 0.75rem; transition: color 0.45s;
+}
+.comms-heading {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text); margin-bottom: 0.75rem; transition: color 0.45s;
+}
+.comms-subheading {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.5rem; margin-top: 1.25rem; transition: color 0.45s;
+}
+.comms-subheading:first-of-type { margin-top: 0; }
+
+.comms-body-text {
+  font-size: 13.5px; color: var(--text-dim); line-height: 1.75;
+  margin-bottom: 0.75rem; transition: color 0.45s;
+}
+.comms-body-text:last-child { margin-bottom: 0; }
+.comms-body-text strong { color: var(--text); font-weight: 600; }
+
+.comms-meta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.comms-meta-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 9999px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-ring);
+  transition: all 0.45s;
+}
+.comms-divider { height: 1px; background: var(--border); margin: 1.25rem 0; transition: background 0.45s; }
+
+.comms-dateline {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.75rem; transition: color 0.45s;
+}
+.comms-quote {
+  border-left: 2px solid var(--accent); padding-left: 1rem; margin: 1rem 0;
+  font-style: italic; color: var(--text-dim); font-size: 13.5px; line-height: 1.75;
+  transition: color 0.45s, border-color 0.45s;
+}
+.comms-press-footer {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  color: var(--text-muted); margin-top: 1rem; transition: color 0.45s;
+}
+.comms-download-row { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+/* Voice tabs */
+.voice-tabs {
+  display: flex; gap: 0; margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border); overflow-x: auto; transition: border-color 0.45s;
+}
+.voice-tab {
+  padding: 10px 18px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted); cursor: pointer;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+  transition: all 0.35s var(--ease);
+  background: none; border-top: none; border-left: none; border-right: none;
+}
+.voice-tab:hover { color: var(--text-dim); }
+.voice-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.voice-panel { display: none; }
+.voice-panel.active { display: block; }
+.voice-descriptor {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 0.5rem; transition: color 0.45s;
+}
+.voice-league { color: #6aabff; }
+.voice-valorant { color: #ff4655; }
+.voice-tft { color: #b98ee4; }
+.voice-twoxko { color: #00D4A8; }
+
+/* Bullet list inside comms cards */
+.comms-list {
+  list-style: none; padding: 0; margin: 0.5rem 0 0.75rem 0;
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.comms-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--text-dim); line-height: 1.6; transition: color 0.45s;
+}
+.comms-list li::before {
+  content: '›'; color: var(--accent); font-size: 14px;
+  flex-shrink: 0; margin-top: 1px; transition: color 0.45s;
+}
+
+/* Strategic note */
+.strategic-note {
+  background: var(--accent-dim); border: 1px solid var(--accent-ring);
+  border-radius: calc(var(--r-inner) - 4px); padding: 0.75rem 1rem; margin-top: 1rem;
+}
+.strategic-note-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.4rem; transition: color 0.45s;
+}
+.strategic-note-text {
+  font-size: 12px; color: var(--text-dim); line-height: 1.6;
+  font-style: italic; transition: color 0.45s;
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-mesh" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <nav class="topbar-nav">
+      <a onclick="nav('patchnotes')" style="cursor:pointer;">Patch Notes</a>
+      <a onclick="nav('contact')" style="cursor:pointer;">Contact</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="version">Patch 26.1</span>
+      <div class="topbar-dots">
+        <div class="topbar-dot"></div>
+        <div class="topbar-dot"></div>
+        <div class="topbar-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">
+          <div class="logo-mark-inner">JP</div>
+        </div>
+        <div class="logo-copy">
+          <div class="logo-title">Portfolio</div>
+          <div class="logo-sub">Patch 26.1</div>
+        </div>
+      </div>
+
+      <div class="hire-wrap">
+        <button class="hire-btn" onclick="nav('contact')">
+          Hire Me
+          <span class="hire-icon">↗</span>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-label">Base Client</div>
+          <div class="nav-item active" id="nav-overview" onclick="nav('overview')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Overview <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-about" onclick="nav('about')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            About Me <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-contact" onclick="nav('contact')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact <span class="nav-chevron">›</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Communications</div>
+          <div class="nav-item" id="nav-writing" onclick="nav('writing')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+            Writing Samples <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-brandvoice" onclick="nav('brandvoice')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+            Brand Voice <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-twoxko" onclick="nav('twoxko')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="8" height="8" rx="1"/><rect x="14" y="12" width="8" height="8" rx="1"/><line x1="14" y1="4" x2="10" y2="12"/></svg>
+            2XKO Strategy <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-player" onclick="nav('player')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M19 3c0 0 1 1 1 3s-1 3-1 3"/></svg>
+            Player Perspective <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-coverletter" onclick="nav('coverletter')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Cover Letter <span class="nav-chevron">›</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Technical</div>
+          <div class="nav-item" id="nav-projects" onclick="nav('projects')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Projects <span class="nav-chevron">›</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Thematic</div>
+          <div class="nav-item" id="nav-valorant" onclick="nav('valorant')" style="--nav-accent:#00D4A8">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+            Valorant — Arsenal <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-league" onclick="nav('league','league')" style="--nav-accent:#C8983A">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            League — History <span class="nav-chevron">›</span>
+          </div>
+          <div class="nav-item" id="nav-tft" onclick="nav('tft','tft')" style="--nav-accent:#A870D8">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            TFT — Synergies <span class="nav-chevron">›</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-row">
+          <div class="avatar-wrap">
+            <div class="avatar">
+              <div class="avatar-inner">⌨</div>
+            </div>
+            <div class="online-dot"></div>
+          </div>
+          <div class="user-info">
+            <div class="username">JustinPark<span class="tag">#NA1</span></div>
+            <div class="online-label">● Online</div>
+          </div>
+          <span class="settings-icon">⚙</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <!-- ── OVERVIEW ──────────────────────────────────────────── -->
+      <section id="page-overview" class="page active">
+
+        <!-- Row 1: Hero (8) + Status stack (4) -->
+        <div class="bento anim">
+          <!-- Hero card -->
+          <div class="bento-hero">
+            <div class="card hud-corners" style="height:100%;">
+              <div class="card-inner padded hero-card-inner">
+                <!-- System-online eyebrow -->
+                <div>
+                  <div class="hero-eyebrow">
+                    <span class="hero-eyebrow-dot"></span>
+                    <span class="hero-eyebrow-text">System Online — Available for Hire</span>
+                  </div>
+                </div>
+                <!-- Name block -->
+                <div class="hero-name-wrap">
+                  <div class="hero-name">JUSTIN<span class="accent"> PARK</span></div>
+                  <div class="hero-sub">
+                    Communications Strategist &amp; Content Creator&nbsp;//&nbsp;Available
+                    <span class="cursor">█</span>
+                  </div>
+                </div>
+                <!-- Footer bar -->
+                <div class="hero-footer">
+                  <span class="hero-tech">Storytelling</span>
+                  <span class="hero-tech">Brand Strategy</span>
+                  <span class="hero-tech">Script Writing</span>
+                  <span class="hero-tech">Social Media</span>
+                  <span class="hero-tech">Audience Analytics</span>
+                  <span class="hero-tech">Written Materials</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column -->
+          <div class="bento-right">
+            <!-- Deployment status card -->
+            <div class="card hoverable" style="flex:1;">
+              <div class="card-inner padded-sm" style="height:100%;">
+                <div class="mini-label">Deployment Status</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div class="status-row">
+                    <span class="status-label">Open to work</span>
+                    <span class="status-badge" style="color:#34d399;background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.26);">ACTIVE</span>
+                  </div>
+                  <div class="status-row">
+                    <span class="status-label">Remote / Onsite</span>
+                    <span class="status-badge" style="color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-ring);">FLEXIBLE</span>
+                  </div>
+                  <div class="status-row">
+                    <span class="status-label">Start date</span>
+                    <span class="status-badge" style="color:#60a5fa;background:rgba(96,165,250,0.09);border:1px solid rgba(96,165,250,0.26);">ASAP</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Performance grid card -->
+            <div class="card hoverable" style="flex:1;">
+              <div class="card-inner padded-sm" style="height:100%;">
+                <div class="mini-label">Performance</div>
+                <div class="perf-grid">
+                  <div><div class="perf-val">2+</div><div class="perf-sub">Years Exp</div></div>
+                  <div><div class="perf-val">70+</div><div class="perf-sub">Pieces</div></div>
+                  <div><div class="perf-val">5</div><div class="perf-sub">Channels</div></div>
+                  <div><div class="perf-val">13+</div><div class="perf-sub">Seasons</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Bio (7) + Arsenal (5) -->
+        <div class="bento anim">
+          <!-- Bio card -->
+          <div class="bento-bio">
+            <div class="card hoverable" style="height:100%;">
+              <div class="card-inner padded" style="height:100%;">
+                <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;background:rgba(255,255,255,0.04);border:1px solid var(--border);margin-bottom:20px;">
+                  <span style="font-family:'Chakra Petch',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-muted);">Player Bio</span>
+                </div>
+                <p class="bio-text">Storyteller, content strategist, and Riot Games native with 13+ seasons of competitive play and 2+ years building integrated communications programs across YouTube, TikTok, Instagram, and X. I translate complex ideas into compelling external narratives — and I do it from the player's perspective, not the press box.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arsenal card -->
+          <div class="bento-stack">
+            <div class="card hoverable" style="height:100%;">
+              <div class="card-inner padded" style="height:100%;">
+                <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;background:rgba(255,255,255,0.04);border:1px solid var(--border);margin-bottom:20px;">
+                  <span style="font-family:'Chakra Petch',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-muted);">Core Arsenal</span>
+                </div>
+                <div class="tech-pills">
+                  <span class="tech-pill">Adobe Suite</span>
+                  <span class="tech-pill">Final Cut Pro</span>
+                  <span class="tech-pill">Notion</span>
+                  <span class="tech-pill">Canva</span>
+                  <span class="tech-pill">Google Analytics</span>
+                  <span class="tech-pill">Figma</span>
+                  <span class="tech-pill">MS Office</span>
+                </div>
+                <div class="roles-split">
+                  <div>
+                    <div class="role-eyebrow" style="color:var(--accent);">Primary</div>
+                    <div class="role-val">Communications Strategy</div>
+                  </div>
+                  <div class="role-divider"></div>
+                  <div>
+                    <div class="role-eyebrow" style="color:#c89b3c;">Secondary</div>
+                    <div class="role-val">Content Creation & Brand Voice</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Stats bar -->
+        <div class="bento-stats anim">
+          <div class="card hoverable">
+            <div class="card-inner padded-sm">
+              <div class="stat-card-label"><span class="stat-icon">✏</span> Pieces Produced</div>
+              <div class="stat-val">70+</div>
+              <div class="stat-sub">Content Created</div>
+            </div>
+          </div>
+          <div class="card hoverable">
+            <div class="card-inner padded-sm">
+              <div class="stat-card-label"><span class="stat-icon">⚡</span> Audience Growth</div>
+              <div class="stat-val">33%</div>
+              <div class="stat-sub">In 30 Days</div>
+            </div>
+          </div>
+          <div class="card hoverable">
+            <div class="card-inner padded-sm">
+              <div class="stat-card-label"><span class="stat-icon">◈</span> Engagement Increase</div>
+              <div class="stat-val">25.6%</div>
+              <div class="stat-sub">Across Platforms</div>
+            </div>
+          </div>
+          <div class="card hoverable">
+            <div class="card-inner padded-sm">
+              <div class="stat-card-label"><span class="stat-icon">◆</span> Seasons</div>
+              <div class="stat-val">13+</div>
+              <div class="stat-sub">Riot Ecosystem</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA row -->
+        <div class="cta-row anim">
+          <button class="btn-pill btn-primary" onclick="nav('contact')">
+            Hire Me
+            <span class="btn-icon">↗</span>
+          </button>
+          <button class="btn-pill btn-ghost" onclick="nav('projects')">
+            View Projects
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ── ABOUT ─────────────────────────────────────────────── -->
+      <section id="page-about" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Champion Lore</div>
+          <div class="pg-title">About Me</div>
+        </div>
+
+        <div class="about-grid anim">
+          <!-- Portrait -->
+          <div class="about-photo-card">
+            <div class="card" style="height:100%;">
+              <div class="card-inner about-photo-inner">
+                <div class="photo-bg">
+                  <img src="09_Park_Justin.JPG" alt="Justin Park" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+                </div>
+                <div class="photo-overlay"></div>
+                <div class="photo-caption">
+                  <div class="photo-caption-tag">📍 Origin</div>
+                  <div class="photo-city">Gilroy</div>
+                  <div class="photo-region">CA, USA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story -->
+          <div class="card hoverable">
+            <div class="card-inner padded">
+              <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;background:rgba(255,255,255,0.04);border:1px solid var(--border);margin-bottom:20px;">
+                <span style="font-family:'Chakra Petch',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-muted);">Background Story</span>
+              </div>
+              <div class="about-story">
+                <p>I started playing League of Legends in Season 3. Thirteen seasons in, somewhere along the way I realized that what I love most about competitive gaming is the same thing I love about communications: reading the room, understanding what your audience needs, and delivering the right message at the right moment.</p>
+                <p>My path runs through software engineering, product thinking, and two years of building content programs across YouTube, TikTok, Instagram, X, and Threads. I write scripts, shape narratives, facilitate cross-functional teams, and monitor what resonates. I think like a player. I communicate like a strategist.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attribute cards -->
+          <div class="attr-grid" style="grid-column: 2;">
+            <div class="card hoverable"><div class="card-inner" style="padding:1rem 1.1rem;">
+              <div class="attr-sub">Primary Role</div>
+              <div class="attr-val">Communications Strategist</div>
+              <div class="attr-line" style="background:var(--accent);opacity:0.45;"></div>
+            </div></div>
+            <div class="card hoverable"><div class="card-inner" style="padding:1rem 1.1rem;">
+              <div class="attr-sub">Secondary</div>
+              <div class="attr-val">Content &amp; Storytelling</div>
+              <div class="attr-line" style="background:#c89b3c;opacity:0.45;"></div>
+            </div></div>
+            <div class="card hoverable"><div class="card-inner" style="padding:1rem 1.1rem;">
+              <div class="attr-sub">Education</div>
+              <div class="attr-val">B.S. Computer Science</div>
+              <div class="attr-line" style="background:var(--accent);opacity:0.45;"></div>
+            </div></div>
+            <div class="card hoverable"><div class="card-inner" style="padding:1rem 1.1rem;">
+              <div class="attr-sub">Availability</div>
+              <div class="attr-val">Open to Offers</div>
+              <div class="attr-line" style="background:#c89b3c;opacity:0.45;"></div>
+            </div></div>
+            <div class="card hoverable"><div class="card-inner" style="padding:1rem 1.1rem;">
+              <div class="attr-sub">Location</div>
+              <div class="attr-val">Gilroy, CA</div>
+              <div class="attr-line" style="background:var(--accent);opacity:0.45;"></div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PROJECTS ───────────────────────────────────────────── -->
+      <section id="page-projects" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Collection</div>
+          <div class="pg-title">Featured Projects</div>
+        </div>
+
+        <div class="projects-grid anim">
+          <div class="proj-card">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#1a0a0e,#2a1018);">
+                <div class="proj-thumb-bg"></div>
+                <div class="proj-thumb-grad"></div>
+                <img src="Otter_Launch.png" alt="OTTER Launch" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5;">
+                <div class="proj-status live">● PUBLISHED</div>
+                <div class="proj-overlay">
+                  <div class="proj-type">Press Release</div>
+                  <div class="proj-name">OTTER Launch</div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Official product launch press release written and distributed as Communications Lead — structured for external audiences and press pickup.</p>
+                <div class="proj-tags">
+                  <span class="proj-tag">PR Writing</span><span class="proj-tag">Brand Launch</span><span class="proj-tag">Media Strategy</span>
+                </div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('writing');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#0a0a1a,#18102a);">
+                <div class="proj-thumb-bg"></div>
+                <div class="proj-thumb-grad"></div>
+                <img src="otter_guide.png" alt="OTTER Messaging Guide" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5;">
+                <div class="proj-status live">● LIVE</div>
+                <div class="proj-overlay">
+                  <div class="proj-type">Brand Voice</div>
+                  <div class="proj-name">OTTER Messaging Guide</div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Comprehensive brand messaging framework establishing OTTER's tone, vocabulary, and communication standards across all channels and audiences.</p>
+                <div class="proj-tags">
+                  <span class="proj-tag">Brand Voice</span><span class="proj-tag">Style Guide</span><span class="proj-tag">Messaging</span>
+                </div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('writing');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#0a1018,#1a2030);">
+                <div class="proj-thumb-bg"></div>
+                <div class="proj-thumb-grad"></div>
+                <img src="accessiblity_identity.png" alt="2XKO Strategy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5;">
+                <div class="proj-status live">● DEPLOYED</div>
+                <div class="proj-overlay">
+                  <div class="proj-type">Strategic Comms</div>
+                  <div class="proj-name">2XKO Analysis</div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Strategic communications analysis of 2XKO's launch positioning — accessibility vs. competitive identity and how Riot should communicate to both audiences.</p>
+                <div class="proj-tags">
+                  <span class="proj-tag">Strategic Analysis</span><span class="proj-tag">Game Comms</span><span class="proj-tag">Positioning</span>
+                </div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('twoxko');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#100a18,#200a28);">
+                <div class="proj-thumb-bg"></div>
+                <div class="proj-thumb-grad"></div>
+                <div class="proj-status live">● LIVE</div>
+                <div class="proj-overlay">
+                  <div class="proj-type">Brand Analysis</div>
+                  <div class="proj-name">One Philosophy, Four Voices</div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Deep-dive brand voice analysis across all four Riot titles — mapping tone divergence and the shared strategic DNA between League, Valorant, TFT, and 2XKO.</p>
+                <div class="proj-tags">
+                  <span class="proj-tag">Brand Analysis</span><span class="proj-tag">Riot Games</span><span class="proj-tag">Multi-Title</span>
+                </div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('brandvoice');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- page-resume removed -->
+
+      <!-- ── CONTACT ────────────────────────────────────────────── -->
+      <section id="page-contact" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Support Ticket</div>
+          <div class="pg-title">Contact</div>
+        </div>
+
+        <div class="contact-grid anim">
+          <div>
+            <h3 class="contact-intro-title">Let's build something together</h3>
+            <p class="contact-intro-text">Open to full-time communications opportunities at Riot Games and beyond. Whether you need a strategic storyteller or a brand voice architect — let's talk.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:justin.jpark4@gmail.com">
+                <div class="contact-icon">✉</div>
+                <span class="contact-link-text">justin.jpark4@gmail.com</span>
+              </a>
+              <a class="contact-link" href="tel:4085296106">
+                <div class="contact-icon" style="font-size:13px;">✆</div>
+                <span class="contact-link-text">(408) 529-6106</span>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/justin---park" target="_blank">
+                <div class="contact-icon" style="font-size:11px;font-weight:700;">in</div>
+                <span class="contact-link-text">linkedin.com/in/justin---park</span>
+              </a>
+              <a class="contact-link" href="https://github.com/hoostinn" target="_blank">
+                <div class="contact-icon" style="font-size:10px;font-weight:700;">⌥</div>
+                <span class="contact-link-text">github.com/hoostinn</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" onsubmit="submitForm(event)">
+            <div class="fg"><label>Your Name</label><input type="text" placeholder="Riot Games Recruiter" required></div>
+            <div class="fg"><label>Email</label><input type="email" placeholder="recruiter@riotgames.com" required></div>
+            <div class="fg">
+              <label>Opportunity Type</label>
+              <select>
+                <option value="">Select a role...</option>
+                <option>Full-time Position</option>
+                <option>Contract / Freelance</option>
+                <option>Collaboration</option>
+                <option>Just saying hi</option>
+              </select>
+            </div>
+            <div class="fg"><label>Message</label><textarea rows="5" placeholder="Tell me about the quest..."></textarea></div>
+            <button type="submit" class="btn-pill btn-primary" id="submit-btn" style="align-self:flex-start;">
+              Deploy Message
+              <span class="btn-icon">↗</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── WRITING SAMPLES ──────────────────────────────────────── -->
+      <section id="page-writing" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Press Materials</div>
+          <div class="pg-title">Writing Samples</div>
+        </div>
+
+        <div class="comms-banner anim">
+          <img src="Otter_Launch.png" alt="OTTER Launch — Press Release Banner" />
+        </div>
+
+        <div class="comms-body anim">
+
+          <!-- Card 1: Press Release -->
+          <div class="comms-card">
+            <div class="comms-card-inner">
+              <div class="comms-section-label">Task 1A — External Communications Deliverable</div>
+              <div class="comms-meta-row">
+                <span class="comms-meta-pill">Press Release</span>
+                <span class="comms-meta-pill">OTTER Launch</span>
+                <span class="comms-meta-pill">May 2026</span>
+              </div>
+              <div class="comms-dateline">FOR IMMEDIATE RELEASE</div>
+              <div class="comms-heading">OTTER Launches Open-Source Audio Editor That Lets Creators Edit Sound by Editing Text</div>
+              <p class="comms-body-text" style="font-style:italic;">Local-first desktop platform removes the technical barrier from spoken-word audio editing.</p>
+              <div class="comms-divider"></div>
+              <div class="comms-dateline">SEASIDE, CA — May 2026 —</div>
+              <p class="comms-body-text">OTTER, an open-source transcript-based audio editor developed by an eight-person California State University Monterey Bay Capstone team, is now publicly available. The desktop application allows users to edit spoken-word recordings by modifying text directly, with no waveform navigation required. Built for podcasters, educators, researchers, and creators, OTTER runs fully offline and gives users complete control over their recordings without uploading to external services.</p>
+              <p class="comms-body-text">Editing spoken-word audio has long required users to scan through long waveform timelines to locate specific words or sentences, a process that demands technical experience and creates a barrier for creators whose strength is storytelling, not audio engineering. Smaller creators, students, and educators have been especially underserved: existing tools are either expensive, locked behind subscriptions, or require uploading sensitive recordings to cloud platforms.</p>
+              <p class="comms-body-text">OTTER changes that by making the transcript the primary editing surface. Users click, delete, and rearrange words directly in the transcript while the application automatically updates the underlying audio. Transcription and editing remain fully local, meaning recordings never leave the user's device. OTTER is free and open source, giving creators, students, and developers access to a professional transcript-driven workflow without subscriptions or paywalls.</p>
+              <div class="comms-quote">"We built OTTER because too many creators feel locked out of modern editing tools unless they pay for expensive software or hand over their recordings to cloud platforms. We wanted to build something that feels approachable for people who think in language and ideas, not timelines and waveforms, while keeping it transparent enough that students and developers can learn from it and build on it themselves." — Justin Park, Project Lead, OTTER</div>
+              <p class="comms-body-text">OTTER is available now through GitHub at [GitHub Repository Link]. The application supports common spoken-word audio workflows on desktop. The team is continuing development with plans to expand export tools, editing workflows, and accessibility features in future releases.</p>
+              <div class="comms-divider"></div>
+              <div class="comms-section-label">About OTTER</div>
+              <p class="comms-body-text">OTTER (Open Text Transcription Editing Resource) is a local-first, transcript-driven audio editor that lets users edit spoken-word recordings through text rather than traditional waveform timelines. The project was developed by an eight-person California State University Monterey Bay Capstone team focused on accessible, open-source media tools.</p>
+              <div class="comms-press-footer">
+                <span>Media Contact: Justin Park</span>
+                <span>justin.jpark4@gmail.com</span>
+                <span>(408) 529-6106</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Messaging Guide banner + Card 2 -->
+          <div class="comms-banner">
+            <img src="otter_guide.png" alt="OTTER Messaging Guide" />
+          </div>
+
+          <div class="comms-card">
+            <div class="comms-card-inner">
+              <div class="comms-section-label">Task 1B — Strategic Communications Framework</div>
+              <div class="comms-meta-row">
+                <span class="comms-meta-pill">Messaging Guide</span>
+                <span class="comms-meta-pill">OTTER</span>
+                <span class="comms-meta-pill">Internal + External</span>
+              </div>
+              <div class="comms-heading">OTTER — Strategic Messaging Framework</div>
+
+              <div class="comms-subheading">Core Message</div>
+              <p class="comms-body-text">OTTER makes spoken-word audio editing accessible by letting users edit recordings through text instead of waveform timelines.</p>
+
+              <div class="comms-subheading">One-Sentence Positioning</div>
+              <p class="comms-body-text"><strong>OTTER gives creators back the time they were losing to waveforms.</strong></p>
+
+              <div class="comms-subheading">Tone Guidelines</div>
+              <ul class="comms-list">
+                <li>Write like a builder, not a marketer.</li>
+                <li>Prioritize clarity over hype.</li>
+                <li>Speak from the user perspective.</li>
+                <li>Sound human.</li>
+              </ul>
+
+              <div class="comms-subheading">Key Proof Points</div>
+              <p class="comms-body-text"><strong>Transcript-First Editing</strong><br>Users edit by clicking and deleting words directly in the transcript while the audio updates automatically. No timeline scrubbing. No waveform hunting.</p>
+              <p class="comms-body-text"><strong>Local-First Privacy</strong><br>OTTER runs fully offline, keeping recordings on the user's device at all times. No uploads. No third-party access. No data exposure.</p>
+              <p class="comms-body-text"><strong>Open Source and Accessible</strong><br>OTTER is free, community-built, and openly available to anyone. No subscription. No paywall. No barrier.</p>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── BRAND VOICE BREAKDOWNS ────────────────────────────────── -->
+      <section id="page-brandvoice" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Riot IP Analysis</div>
+          <div class="pg-title">Brand Voice Breakdowns</div>
+        </div>
+
+        <div class="comms-banner anim">
+          <img src="4_voices.png" alt="One Philosophy. Four Voices. — Riot Brand Analysis" />
+        </div>
+
+        <div class="comms-body anim">
+
+          <div class="comms-card">
+            <div class="comms-card-inner">
+              <div class="comms-section-label">Task 2A — IP Communications Analysis</div>
+              <div class="comms-meta-row">
+                <span class="comms-meta-pill">Brand Voice</span>
+                <span class="comms-meta-pill">Four IPs</span>
+                <span class="comms-meta-pill">Comparative Analysis</span>
+              </div>
+              <div class="comms-heading">One Philosophy. Four Voices.</div>
+              <p class="comms-body-text">Riot operates four distinct games under one brand umbrella — and each speaks differently to its audience. The challenge isn't consistency; it's coherent differentiation. Every IP earns a different kind of trust, and the communications strategy behind each reflects exactly that.</p>
+
+              <!-- Voice Tabs -->
+              <div class="voice-tabs" style="margin-top:1.5rem;">
+                <button class="voice-tab active" onclick="switchVoice('league',this)">League of Legends</button>
+                <button class="voice-tab" onclick="switchVoice('valorant',this)">Valorant</button>
+                <button class="voice-tab" onclick="switchVoice('tft',this)">Teamfight Tactics</button>
+                <button class="voice-tab" onclick="switchVoice('twoxko',this)">2XKO</button>
+              </div>
+
+              <!-- League Panel -->
+              <div id="voice-league" class="voice-panel active" style="padding-top:1.5rem;">
+                <div class="comms-subheading voice-league">League of Legends — Weight & Legacy</div>
+                <p class="comms-body-text">League of Legends communicates with the gravity of a franchise that has been running for over a decade and knows it. The tone is epic, mythological, and nostalgic — calibrated to a player base that has watched hundreds of champions ship, watched metas rise and collapse, and built years of identity around the game. Patch notes are clinical and data-forward: precise numbers, direct language, no ambiguity. Champion reveals go cinematic — lore-first, gameplay second, because League players care about <em>who</em> they're playing before they care about <em>how</em>.</p>
+                <p class="comms-body-text">Community communications during controversy are measured and intentional. Riot acknowledges the game's history directly, because the audience will hold them to it. Silence or deflection reads as dismissal. Transparency reads as respect. The result is a communications style that treats its players as long-term stakeholders, not just consumers.</p>
+                <div class="comms-quote">"League players aren't just playing a game. They're maintaining a relationship with an IP they've invested years into. Every communications decision either honors that investment or erodes it."</div>
+                <div class="comms-subheading voice-league">Voice Markers</div>
+                <ul class="comms-list">
+                  <li>Epic scale — champions, worlds, legacies</li>
+                  <li>Precise, data-forward patch communications</li>
+                  <li>Cinematic lore integration in reveals</li>
+                  <li>Measured, transparent crisis response</li>
+                  <li>Nostalgia as a strategic communications lever</li>
+                </ul>
+              </div>
+
+              <!-- Valorant Panel -->
+              <div id="voice-valorant" class="voice-panel" style="padding-top:1.5rem;">
+                <div class="comms-subheading voice-valorant">Valorant — Tactical. Sharp. Community-Native.</div>
+                <p class="comms-body-text">Valorant's voice is built for competitive players who already speak the language. The tone is sharp, dry, and high-stakes — it knows the audience, and it talks to them accordingly. Agent reveals are cinematic but grounded in tactical utility, because a Valorant player's first question is always "what does this do in a round?" Social media moves faster and more irreverent than League: the team posts memes, claps back at community jokes, and acknowledges meta frustrations with a wink rather than a corporate statement.</p>
+                <p class="comms-body-text">Crisis communication moves decisively. When something breaks — a cheat controversy, a meta-warping agent, a balance disaster — the team acknowledges it fast and directly. The competitive audience has no patience for spin. The result is a communications tone that feels like it comes from people who actually play the game, not a PR department translating developer intent.</p>
+                <div class="comms-quote">"Valorant's communications team isn't talking to consumers. They're talking to opponents who also happen to be fans. The voice reflects exactly that relationship."</div>
+                <div class="comms-subheading voice-valorant">Voice Markers</div>
+                <ul class="comms-list">
+                  <li>Dry humor — knows its audience, earns the joke</li>
+                  <li>Gameplay-first agent positioning</li>
+                  <li>Fast, community-native social presence</li>
+                  <li>Direct, rapid crisis response</li>
+                  <li>Competitive credibility as the foundation</li>
+                </ul>
+              </div>
+
+              <!-- TFT Panel -->
+              <div id="voice-tft" class="voice-panel" style="padding-top:1.5rem;">
+                <div class="comms-subheading voice-tft">Teamfight Tactics — Chaos & Whimsy</div>
+                <p class="comms-body-text">TFT is where Riot takes creative risks it won't take anywhere else. The tone is lighter, stranger, and openly experimental — set reveals feel like unboxing events, not launch campaigns. The audience leans collaborative and theory-crafting-focused: they want to go deep on mechanic interactions, discover hidden synergies, and share the chaos together. TFT's communications feed that instinct rather than fight it.</p>
+                <p class="comms-body-text">Social presence is more playful and iterative. Riot uses TFT to test tones and content formats that wouldn't land on League or Valorant accounts. The community is also more forgiving of bold experiments — which lets the communications team be bolder in return. Set reveals reward players who engage deeply: Easter eggs, lore threads, hidden mechanic previews embedded in content.</p>
+                <div class="comms-quote">"TFT is Riot's creative sandbox. The communications team clearly has permission to take swings here that the other titles won't allow. That's not an accident — it's a deliberate brand strategy."</div>
+                <div class="comms-subheading voice-tft">Voice Markers</div>
+                <ul class="comms-list">
+                  <li>Playful, experimental — willing to be weird</li>
+                  <li>Set reveal as event, not announcement</li>
+                  <li>Deep reward for community engagement</li>
+                  <li>Collaborative, theory-crafting community tone</li>
+                  <li>Creative risk tolerance baked into the brand</li>
+                </ul>
+              </div>
+
+              <!-- 2XKO Panel -->
+              <div id="voice-twoxko" class="voice-panel" style="padding-top:1.5rem;">
+                <div class="comms-subheading voice-twoxko">2XKO — Building a New Audience</div>
+                <p class="comms-body-text">2XKO is doing something harder than any of the other IPs: building a new player base from scratch in a genre that has a famously steep entry barrier and a historically insular community. Early communications have been deliberate about emphasizing accessibility — welcoming lapsed fighting game players back to the genre, inviting League players in for the first time, and reassuring veteran FGC players that their depth isn't being sacrificed for mass appeal.</p>
+                <p class="comms-body-text">The tone is hype-forward but inclusive, which is a difficult line to walk. The visual language borrows from the FGC's high-energy aesthetic while grounding it in Riot's production polish. Community communications are happening in real-time with the player base: beta feedback is acknowledged directly, balance philosophy is explained, and the development team is visible in community spaces in a way the other titles aren't.</p>
+                <div class="comms-quote">"2XKO's biggest communications challenge isn't the message — it's the audience. You're talking to three different communities simultaneously, each with different expectations, fluency levels, and reasons to be skeptical. The positioning has to honor all three."</div>
+                <div class="comms-subheading voice-twoxko">Voice Markers</div>
+                <ul class="comms-list">
+                  <li>Inclusive hype — wide door, deep room</li>
+                  <li>Accessibility framing without sacrificing depth</li>
+                  <li>Community-visible development team</li>
+                  <li>Real-time beta feedback loop as PR strategy</li>
+                  <li>Multi-audience positioning (League, FGC, newcomers)</li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── 2XKO STRATEGY ──────────────────────────────────────────── -->
+      <section id="page-twoxko" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Strategic Memo</div>
+          <div class="pg-title">2XKO Strategy</div>
+        </div>
+
+        <div class="comms-banner anim">
+          <img src="accessiblity_identity.png" alt="2XKO — Accessibility vs. Identity" />
+        </div>
+
+        <div class="comms-body anim">
+
+          <div class="comms-card">
+            <div class="comms-card-inner">
+              <div class="comms-section-label">Task 2B — IP Launch Communications Strategy</div>
+              <div class="comms-meta-row">
+                <span class="comms-meta-pill">Strategic Memo</span>
+                <span class="comms-meta-pill">2XKO</span>
+                <span class="comms-meta-pill">Launch Positioning</span>
+              </div>
+              <div class="comms-heading">2XKO — Accessibility vs. Identity: Riot's Positioning Challenge</div>
+
+              <div class="comms-subheading">The Core Tension</div>
+              <p class="comms-body-text">2XKO enters a genre with one of the most committed, historically insular communities in gaming. Fighting game players are passionate, technically literate, and deeply protective of what makes the genre distinct. They've watched "accessible" fighting games come and go — and they've watched most of them fail to hold either audience. Riot's challenge isn't making a good fighting game. It's convincing three different communities simultaneously that this game was built for them.</p>
+              <p class="comms-body-text">The three audiences Riot is navigating: <strong>League of Legends players</strong> who have never touched a fighting game and are showing up for the IP; <strong>lapsed FGC players</strong> who want a return to the genre with modern polish; and <strong>active FGC veterans</strong> who are evaluating whether the game deserves space in their competitive rotation. Each group needs a different message. Each group will spot a misstep the others won't.</p>
+
+              <div class="comms-divider"></div>
+
+              <div class="comms-subheading">Riot's Positioning Challenge</div>
+              <p class="comms-body-text">The risk with accessibility-forward positioning is a ceiling problem. If the game is communicated primarily as "easy to pick up," veteran FGC players stop paying attention — and they're the ones who generate the high-skill content, the tournament scenes, and the long-tail community energy that keep a fighting game alive five years after launch. Accessibility without depth is a launch strategy, not a retention strategy.</p>
+
+              <div class="strategic-note" style="padding:1rem 1.25rem;margin:1rem 0;">
+                <div class="comms-section-label" style="margin-bottom:0.5rem;">Strategic Risk</div>
+                <p class="comms-body-text" style="margin:0;">Positioning 2XKO as primarily accessible risks communicating "shallow" to the audience most critical to the game's long-term competitive health. The message has to carry both entry and depth simultaneously — or risk winning the launch and losing the community.</p>
+              </div>
+
+              <div class="comms-divider"></div>
+
+              <div class="comms-subheading">Champion Fantasy First</div>
+              <p class="comms-body-text">Riot's strongest asset in this positioning problem is the IP itself. League players aren't coming to 2XKO for fighting game mechanics — they're coming to play as Ekko, Jinx, Ahri in a new form. That's a pull the FGC can't replicate. The communications strategy should lead with champion fantasy, not system complexity. Let the mechanical depth reveal itself through play. Let the IP open the door.</p>
+              <p class="comms-body-text">This mirrors what made Arcane work as a crossover moment: character-first, product second. Non-endemic press covered Arcane because Vi and Jinx were compelling — not because League of Legends was being marketed. 2XKO has the same opportunity. Lead with the champions. Let the fighting game follow.</p>
+
+              <div class="comms-divider"></div>
+
+              <div class="comms-subheading">Ecosystem Integration</div>
+              <p class="comms-body-text">2XKO has a built-in advantage no independent fighting game launch has: Riot's existing player ecosystem. A League player who picks up 2XKO for Jinx and spends 200 hours learning the game is a new FGC recruit. Communications strategy should deliberately bridge those communities — not just market to them separately. Cross-IP content, shared events, and visible presence in both League spaces and FGC spaces simultaneously compounds the reach.</p>
+
+              <div class="comms-divider"></div>
+
+              <div class="comms-subheading">Strategic Conclusion</div>
+              <p class="comms-body-text">2XKO's communications strategy should operate on two tracks simultaneously. The first: champion-forward, IP-anchored, accessible — the wide door. The second: depth signaling, mechanical integrity, FGC credibility — the deep room. The wide door gets the launch. The deep room earns the community. Both tracks need to be running in parallel from day one, because you can't bolt credibility on after release.</p>
+              <p class="comms-body-text">The beta communications have been doing this correctly. The development team's visibility in community spaces, the acknowledgment of beta feedback, the willingness to explain balance philosophy in public — these are credibility-building moves that cost nothing in launch attention but bank significant goodwill with the audience that will still be playing in year three.</p>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── PLAYER PERSPECTIVE ─────────────────────────────────────── -->
+      <section id="page-player" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Personal Essay</div>
+          <div class="pg-title">Player Perspective</div>
+        </div>
+
+        <div class="comms-banner anim">
+          <img src="still_here_promo.png" alt="Still Here — Player Perspective" />
+        </div>
+
+        <div class="comms-body anim">
+
+          <div class="comms-card">
+            <div class="comms-card-inner">
+              <div class="comms-section-label">Task 3 — Player Voice & Institutional Knowledge</div>
+              <div class="comms-meta-row">
+                <span class="comms-meta-pill">Personal Essay</span>
+                <span class="comms-meta-pill">13 Seasons</span>
+                <span class="comms-meta-pill">Player Perspective</span>
+              </div>
+              <div class="comms-heading">Still Here</div>
+
+              <p class="comms-body-text">I started playing League of Legends in Season 3. I have watched Riot ship champions that broke the game, watched them fix them, watched them do it again. I have been through the ranked anxiety discourse, the Vanguard rollout debates, the pricing controversy cycles, and every major meta shift in between. I have watched every cinematic drop, every champion reveal, every TFT set announcement. I have followed every developer blog that mattered and several that didn't.</p>
+
+              <p class="comms-body-text">What that gives me isn't just product knowledge. It's an instinct for how Riot's audience thinks — what makes them rally, what makes them push back, what reads as honest versus what reads as spin. Players who have been around long enough develop a sensitivity to tone. They know when a patch note is a real explanation versus a deflection wrapped in numbers. They know when a developer update is an actual conversation versus a PR checkpoint. That instinct is hard to teach, and it's exactly what communications strategy built for these communities has to account for.</p>
+
+              <p class="comms-body-text">I've also watched the things that land. The Arcane launch didn't feel like a marketing campaign — it felt like Riot finally got to show everyone else what we already knew about Vi and Jinx. The Season 2024 opening cinematic made League players feel like they were watching the game they'd invested years into get its due. The Worlds 2024 production was a proof of concept that esports can compete with traditional sports broadcasting at the highest level. These moments work because the communications team understood the emotional ledger their audience was carrying.</p>
+
+              <p class="comms-body-text">I'm applying to work at Riot because I want to be on the other side of that ledger. I want to help build the communications that land — that feel like they come from people who actually understand what this IP means to the players who show up for it. The technical background gives me the ability to understand what's actually being built. The years of playing give me the ability to understand why it matters. The communications work gives me the ability to translate between the two.</p>
+
+              <p class="comms-body-text">Thirteen seasons in, I'm still here. That's not loyalty for its own sake — it's what genuine investment looks like from the inside. And it's exactly the perspective I'd bring to this role.</p>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── COVER LETTER ───────────────────────────────────────────── -->
+      <section id="page-coverletter" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Application Materials</div>
+          <div class="pg-title">Cover Letter</div>
+        </div>
+
+        <div class="comms-banner anim">
+          <img src="Communications_portfolio.png" alt="Communications Portfolio — Justin Park" />
+        </div>
+
+        <div class="comms-body anim">
+
+          <div class="comms-card">
+            <div class="comms-card-inner">
+              <div class="comms-section-label">Application — Riot Games Communications</div>
+              <div class="comms-meta-row">
+                <span class="comms-meta-pill">Cover Letter</span>
+                <span class="comms-meta-pill">Justin Park</span>
+                <span class="comms-meta-pill">May 2026</span>
+              </div>
+              <div class="comms-heading">Dear Riot Communications Team,</div>
+
+              <p class="comms-body-text">I've been a Riot player for thirteen seasons. I say that upfront not as a credential, but as context — because everything in this portfolio comes from the same place: I understand your audience because I am your audience. I know how Riot's communications land because I've been on the receiving end of them for over a decade.</p>
+
+              <p class="comms-body-text">I'm applying for a role in communications at Riot because I think the work I've been building — across writing, content strategy, and technical projects — maps directly onto what communications at a game company like Riot actually requires. You're not just writing copy. You're translating developer intent for a player base that is technically literate, emotionally invested, and immediately skeptical of anything that reads like spin. That's a specific skill. I've been building it deliberately.</p>
+
+              <p class="comms-body-text">The writing samples in this portfolio are designed to show that directly. The OTTER press release demonstrates I can produce external-facing communications materials — structured, clear, professional, with a narrative arc that serves the product without overselling it. The messaging framework demonstrates I can think strategically about how a product's core message should be shaped and protected across different audiences and channels. The brand voice breakdowns demonstrate I've done the analysis work on Riot's own IP — I understand how League, Valorant, TFT, and 2XKO each speak differently because I've paid attention to all of them.</p>
+
+              <p class="comms-body-text">The 2XKO strategic memo is the piece I'm most proud of in this portfolio. It's an attempt to think through a real positioning problem Riot is navigating in real time — and to do it with the same analytical rigor I'd apply in a professional context. The question of how to communicate accessibility without sacrificing depth credibility isn't hypothetical for 2XKO; it's the central tension in the launch. I wanted to show I could engage with that tension seriously.</p>
+
+              <p class="comms-body-text">My background is split between technical work — software development, data systems, team project management — and communications work: content strategy, multi-platform campaigns, editorial production. I think that split is an asset here. Technical literacy lets me understand what's actually being built before I try to communicate it. It also means I can work effectively with engineers and product teams who may not think in communications terms yet.</p>
+
+              <p class="comms-body-text">I'd be glad to talk through any of this further. Thank you for taking the time.</p>
+
+              <div class="comms-press-footer" style="margin-top:1.75rem;">
+                <span>Justin Park</span>
+                <span>justin.jpark4@gmail.com</span>
+                <span>(408) 529-6106</span>
+                <span>Gilroy, CA</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- page-campaign and page-riot removed — content lives in Communications section -->
+      <section id="page-campaign" class="page" style="display:none!important;"></section>
+      <section id="page-riot" class="page" style="display:none!important;"></section>
+
+      <!-- ── PATCH NOTES ────────────────────────────────────────────── -->
+      <section id="page-patchnotes" class="page">
+        <div class="anim" style="margin-bottom:2rem;">
+          <div class="pg-title">v26.1</div>
+          <div style="font-size:13.5px;color:var(--text-dim);margin-top:8px;font-family:'DM Sans',sans-serif;">Communications Strategist Build — Patch Notes</div>
+        </div>
+
+        <div class="patch-cards anim">
+
+          <!-- Buffs -->
+          <div class="card hoverable">
+            <div class="card-inner padded">
+              <div class="card-title-bar" style="margin-bottom:1rem;padding-bottom:0.75rem;"><span class="accent-bar" style="background:#34d399;"></span>Buffs</div>
+              <div class="patch-list">
+                <div class="patch-item"><span class="patch-prefix" style="color:#34d399;">↑</span><span>Written Materials — press release added to kit. External-facing communications deliverables now available.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#34d399;">↑</span><span>Campaign Strategy — 33% audience growth achieved across integrated multi-platform program.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#34d399;">↑</span><span>Cross-Functional Collaboration — weekly team communications cadence established across 8-person team.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#34d399;">↑</span><span>Monitoring &amp; Reporting — campaign analytics tracked across YouTube, Instagram, and TikTok Creator Studio.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- New -->
+          <div class="card hoverable">
+            <div class="card-inner padded">
+              <div class="card-title-bar" style="margin-bottom:1rem;padding-bottom:0.75rem;"><span class="accent-bar"></span>New</div>
+              <div class="patch-list">
+                <div class="patch-item"><span class="patch-prefix" style="color:#c89b3c;">+</span><span>Communications portfolio section — live and linked from resume.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#c89b3c;">+</span><span>OTTER press release — external communications materials deployed.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#c89b3c;">+</span><span>Riot IP Analysis page — brand voice breakdown and campaign deconstruction published.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#c89b3c;">+</span><span>Comms-targeted resume — built from scratch using Riot's exact job description language.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Known Issues -->
+          <div class="card hoverable">
+            <div class="card-inner padded">
+              <div class="card-title-bar" style="margin-bottom:1rem;padding-bottom:0.75rem;"><span class="accent-bar" style="background:#fbbf24;"></span>Known Issues</div>
+              <div class="patch-list">
+                <div class="patch-item"><span class="patch-prefix" style="color:#fbbf24;">—</span><span>Media relations — building reporter relationships. Active outreach underway; monitoring skills transferable from day one.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#fbbf24;">—</span><span>PR tooling — MuckRack and Talkwalker in progress. Platform analytics background provides strong transferable foundation.</span></div>
+                <div class="patch-item"><span class="patch-prefix" style="color:#fbbf24;">—</span><span>Crisis communications — studying Riot's community response playbook. Analytical and writing fundamentals are in place.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Developer Note -->
+          <div class="card hoverable">
+            <div class="card-inner padded">
+              <div class="card-title-bar" style="margin-bottom:1rem;padding-bottom:0.75rem;"><span class="accent-bar" style="background:#60a5fa;"></span>Developer Note</div>
+              <p class="patch-note">This patch represents a deliberate build pivot — transitioning from a pure engineering identity toward a dual communications and technical profile. The fundamentals are strong. The kit is expanding. Still climbing. Aiming for Challenger.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── VALORANT ARSENAL ───────────────────────────────────── -->
+      <section id="page-valorant" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Select Agent</div>
+          <div class="pg-title">Project Arsenal</div>
+        </div>
+
+        <div class="filter-row anim">
+          <button class="filter-btn active" onclick="filterArsenal('all', this)">All Work</button>
+          <button class="filter-btn" onclick="filterArsenal('press', this)">Duelist (Press &amp; PR)</button>
+          <button class="filter-btn" onclick="filterArsenal('brand', this)">Controller (Brand &amp; Voice)</button>
+          <button class="filter-btn" onclick="filterArsenal('strategy', this)">Initiator (Strategy)</button>
+          <button class="filter-btn" onclick="filterArsenal('content', this)">Sentinel (Content)</button>
+        </div>
+
+        <div class="projects-grid anim" id="arsenal-grid">
+          <div class="proj-card" data-role="press">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#1a0a0e,#2a1018);">
+                <div class="proj-thumb-grad"></div>
+                <img src="Otter_Launch.png" alt="OTTER Launch" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55;">
+                <div class="proj-status live">● PUBLISHED</div>
+                <div class="proj-overlay"><div class="proj-type">Press Release</div><div class="proj-name">OTTER Launch</div></div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Official product launch press release for OTTER, a new social platform — written, structured, and distributed as Communications Lead.</p>
+                <div class="proj-tags"><span class="proj-tag">PR Writing</span><span class="proj-tag">Brand Launch</span><span class="proj-tag">Media Strategy</span></div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('writing');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-card" data-role="brand">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#0a0a1a,#18102a);">
+                <div class="proj-thumb-grad"></div>
+                <img src="otter_guide.png" alt="OTTER Messaging Guide" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55;">
+                <div class="proj-status live">● LIVE</div>
+                <div class="proj-overlay"><div class="proj-type">Brand Voice</div><div class="proj-name">OTTER Messaging Guide</div></div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Comprehensive brand voice and messaging framework establishing OTTER's tone, vocabulary, and communication standards across all channels.</p>
+                <div class="proj-tags"><span class="proj-tag">Brand Voice</span><span class="proj-tag">Style Guide</span><span class="proj-tag">Messaging</span></div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('writing');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-card" data-role="strategy">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#0a1018,#1a2030);">
+                <div class="proj-thumb-grad"></div>
+                <img src="accessiblity_identity.png" alt="2XKO Strategy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55;">
+                <div class="proj-status live">● DEPLOYED</div>
+                <div class="proj-overlay"><div class="proj-type">Strategic Comms</div><div class="proj-name">2XKO Analysis</div></div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Strategic communications analysis of 2XKO's launch positioning — examining accessibility vs. competitive identity and how Riot should talk to both audiences.</p>
+                <div class="proj-tags"><span class="proj-tag">Strategic Analysis</span><span class="proj-tag">Game Comms</span><span class="proj-tag">Audience Research</span></div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('twoxko');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-card" data-role="brand">
+            <div class="proj-card-inner">
+              <div class="proj-thumb" style="background:linear-gradient(135deg,#100a18,#200a28);">
+                <div class="proj-thumb-grad"></div>
+                <div class="proj-status live">● LIVE</div>
+                <div class="proj-overlay"><div class="proj-type">Brand Analysis</div><div class="proj-name">One Philosophy, Four Voices</div></div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc">Deep-dive brand voice analysis across all four Riot titles — League, Valorant, TFT, and 2XKO — mapping tone divergence and shared strategic DNA.</p>
+                <div class="proj-tags"><span class="proj-tag">Brand Analysis</span><span class="proj-tag">Riot Games</span><span class="proj-tag">Multi-Title</span></div>
+                <div class="proj-btns">
+                  <a class="btn-pill btn-primary" href="#" onclick="nav('brandvoice');return false;">Read More<span class="btn-icon">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── LEAGUE HISTORY ─────────────────────────────────────── -->
+      <section id="page-league" class="page">
+        <div class="eyebrow anim">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Ranked Solo / Duo</div>
+          <div class="pg-title">Match History</div>
+        </div>
+
+        <div class="match-list anim">
+
+          <div class="match-row" onclick="toggleMatch(this)">
+            <div class="match-row-inner">
+              <div class="match-result"><div class="match-result-word win">Victory</div><div class="match-date">July 2025 – Present</div></div>
+              <div class="match-icon">🏢</div>
+              <div class="match-role"><div class="match-role-name">Data &amp; Implementations Intern</div><div class="match-company">Facilitron, Inc.</div></div>
+              <div class="match-stat"><div class="match-stat-lbl">Role</div><div class="match-stat-val">Data / Ops</div></div>
+              <div class="match-stat"><div class="match-stat-lbl">Status</div><div class="match-stat-val gold">Active</div></div>
+              <div class="match-chevron">›</div>
+            </div>
+          </div>
+          <div class="match-detail">
+            <div class="match-detail-inner">
+              <ul>
+                <li>Partnered cross-functionally with engineering, operations, and client stakeholders — preparing structured briefing docs and written follow-up outlines that ensured clarity and alignment across diverse partners.</li>
+                <li>Supported senior leadership communications by producing written summaries and background materials — providing team members clarity to make informed decisions across 30+ district engagements.</li>
+                <li>Monitored and reported on workflow metrics and developed written process documentation — translating technical operations into accessible planning materials for non-technical end users.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="match-row" onclick="toggleMatch(this)">
+            <div class="match-row-inner">
+              <div class="match-result"><div class="match-result-word win">Victory</div><div class="match-date">2024 – 2025</div></div>
+              <div class="match-icon">📣</div>
+              <div class="match-role"><div class="match-role-name">Communications Lead</div><div class="match-company">OTTER Open Source Capstone</div></div>
+              <div class="match-stat"><div class="match-stat-lbl">Reach</div><div class="match-stat-val">+33%</div></div>
+              <div class="match-stat"><div class="match-stat-lbl">Content</div><div class="match-stat-val gold">70+</div></div>
+              <div class="match-chevron">›</div>
+            </div>
+          </div>
+          <div class="match-detail">
+            <div class="match-detail-inner">
+              <ul>
+                <li>Developed high-quality external-facing written materials for an 8-person open-source project — including press release, messaging guide, user guides, and product narratives for educators, podcasters, and creatives. Available at justinpark.dev.</li>
+                <li>Led weekly communications cadence for a diverse cross-functional team — preparing planning docs, briefing materials, and structured follow-ups via Slack and Google Docs to keep engineers, designers, and stakeholders aligned.</li>
+                <li>Represented OTTER in external-facing product presentations to 200+ attendees — delivering communications to faculty, industry partners, and clients that articulated the product's value to non-technical audiences.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="match-row" onclick="toggleMatch(this)">
+            <div class="match-row-inner">
+              <div class="match-result"><div class="match-result-word win">Victory</div><div class="match-date">2023 – Present</div></div>
+              <div class="match-icon">✍</div>
+              <div class="match-role"><div class="match-role-name">Content Strategist &amp; Creator</div><div class="match-company">Personal Brand &amp; Client Work</div></div>
+              <div class="match-stat"><div class="match-stat-lbl">Platforms</div><div class="match-stat-val">4</div></div>
+              <div class="match-stat"><div class="match-stat-lbl">Engagement</div><div class="match-stat-val gold">+25.6%</div></div>
+              <div class="match-chevron">›</div>
+            </div>
+          </div>
+          <div class="match-detail">
+            <div class="match-detail-inner">
+              <ul>
+                <li>Developed and executed integrated communications programs across YouTube, TikTok, Instagram Reels, X, and Threads — producing 70+ scripted pieces, growing audience reach by 33% in 30 days and engagement by 25.6%.</li>
+                <li>Identified and mined compelling stories around tech industry trends — translating them into media-ready narratives and external storytelling opportunities across gaming, tech, and creator press.</li>
+                <li>Developed high-quality written materials including scripts, expertise POVs, and channel-agnostic amplification plans — monitored and reported on campaign performance tracking conversation drivers across YouTube Analytics, Instagram Insights, and TikTok Creator Studio.</li>
+                <li>Built and maintained consistent brand voice and comms-related materials across six platforms — producing podcast content, briefing docs, and cohesive narratives that drove measurable audience growth.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── TFT SYNERGIES ──────────────────────────────────────── -->
+      <section id="page-tft" class="page">
+        <div class="tft-toprow anim">
+          <div class="eyebrow" style="margin-bottom:0;">
+            <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Active Traits</div>
+            <div class="pg-title">Synergies</div>
+          </div>
+          <div class="level-badge">≋ Level 9</div>
+        </div>
+
+        <div class="synergies-grid anim">
+          <div class="syn-card fe">
+            <div class="syn-card-inner">
+              <div class="syn-head">
+                <div class="syn-icon fe">⬡</div>
+                <div><div class="syn-name">Storytelling</div><div class="syn-tier fe">Prismatic Tier</div></div>
+              </div>
+              <div class="syn-desc">Masters of narrative and voice.</div>
+              <div class="champs-label">Champions (Skill Stack)</div>
+              <div class="champs-list">
+                <span class="champ"><span class="champ-dot fe"></span>Script Writing</span>
+                <span class="champ"><span class="champ-dot fe"></span>Narrative Development</span>
+                <span class="champ"><span class="champ-dot fe"></span>Brand Voice</span>
+                <span class="champ"><span class="champ-dot fe"></span>External Content</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="syn-card be">
+            <div class="syn-card-inner">
+              <div class="syn-head">
+                <div class="syn-icon be">⚙</div>
+                <div><div class="syn-name">Strategy</div><div class="syn-tier be">Gold Tier</div></div>
+              </div>
+              <div class="syn-desc">Architects of integrated programs.</div>
+              <div class="champs-label">Champions (Skill Stack)</div>
+              <div class="champs-list">
+                <span class="champ"><span class="champ-dot be"></span>Integrated Comms</span>
+                <span class="champ"><span class="champ-dot be"></span>Campaign Planning</span>
+                <span class="champ"><span class="champ-dot be"></span>Audience Analytics</span>
+                <span class="champ"><span class="champ-dot be"></span>Channel Strategy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="syn-card do">
+            <div class="syn-card-inner">
+              <div class="syn-head">
+                <div class="syn-icon do">✦</div>
+                <div><div class="syn-name">Operations</div><div class="syn-tier do">Silver Tier</div></div>
+              </div>
+              <div class="syn-desc">Keepers of cross-functional alignment.</div>
+              <div class="champs-label">Champions (Skill Stack)</div>
+              <div class="champs-list">
+                <span class="champ"><span class="champ-dot do"></span>Cross-Functional Collab</span>
+                <span class="champ"><span class="champ-dot do"></span>Briefing Docs</span>
+                <span class="champ"><span class="champ-dot do"></span>Meeting Facilitation</span>
+                <span class="champ"><span class="champ-dot do"></span>Monitoring &amp; Reporting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var currentTheme = '';
+
+  function nav(pageId, theme) {
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+    var page = document.getElementById('page-' + pageId);
+    var navItem = document.getElementById('nav-' + pageId);
+    if (page)    page.classList.add('active');
+    if (navItem) navItem.classList.add('active');
+    var t = theme || '';
+    if (t !== currentTheme) {
+      currentTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+    }
+    document.querySelector('.content').scrollTop = 0;
+  }
+
+  function switchVoice(tabId, btn) {
+    document.querySelectorAll('.voice-tab').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.voice-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = document.getElementById('voice-' + tabId);
+    if (panel) panel.classList.add('active');
+  }
+
+  function switchBrandTab(tabId, btn) {
+    document.querySelectorAll('.brand-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.brand-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = document.getElementById('brand-' + tabId);
+    if (panel) panel.classList.add('active');
+  }
+
+  function filterArsenal(role, btn) {
+    document.querySelectorAll('.filter-row .filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('#arsenal-grid .proj-card').forEach(function(card) {
+      card.style.display = (role === 'all' || card.dataset.role === role) ? '' : 'none';
+    });
+  }
+
+  function toggleMatch(row) {
+    var detail = row.nextElementSibling;
+    if (detail && detail.classList.contains('match-detail')) {
+      var isOpen = detail.classList.contains('open');
+      document.querySelectorAll('.match-detail.open').forEach(function(d) { d.classList.remove('open'); });
+      document.querySelectorAll('.match-row.expanded').forEach(function(r) { r.classList.remove('expanded'); });
+      if (!isOpen) { detail.classList.add('open'); row.classList.add('expanded'); }
+    }
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    var btn = document.getElementById('submit-btn');
+    btn.innerHTML = 'Deployed ✓ <span class="btn-icon">✓</span>';
+    btn.style.background = '#34d399';
+    showToast('Message sent! Standing by for response…');
+    setTimeout(function() {
+      btn.innerHTML = 'Deploy Message <span class="btn-icon">↗</span>';
+      btn.style.background = '';
+    }, 3500);
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 3200);
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+    var keys = {
+      '1': ['overview',''], '2': ['about',''],    '3': ['projects',''],
+      '4': ['resume',''],   '5': ['contact',''],
+      'v': ['valorant',''], 'l': ['league','league'], 't': ['tft','tft'],
+      'w': ['writing',''],  'b': ['brandvoice',''], 'x': ['twoxko',''], 'p': ['player',''], 'c': ['coverletter','']
+    };
+    var k = keys[e.key];
+    if (k) nav(k[0], k[1]);
+  });
+</script>
+</body>
+</html>
